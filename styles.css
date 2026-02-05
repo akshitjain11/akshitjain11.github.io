@@ -1,0 +1,736 @@
+/* ============================================
+   PORTFOLIO - Combined Styles
+   Professional + Game Mode
+   ============================================ */
+
+:root {
+    /* Game Colors */
+    --bg-dark: #0f0f1b;
+    --bg-medium: #1a1a2e;
+    --primary: #00ff88;
+    --secondary: #ff6b9d;
+    --accent: #ffd93d;
+    --text: #e8e8e8;
+    --text-dim: #888;
+    --danger: #ff4757;
+
+    /* Professional Colors */
+    --pro-bg: #fafafa;
+    --pro-bg-alt: #f0f4f8;
+    --pro-text: #1a1a2e;
+    --pro-text-light: #64748b;
+    --pro-primary: #2563eb;
+    --pro-primary-dark: #1d4ed8;
+    --pro-accent: #0ea5e9;
+    --pro-border: #e2e8f0;
+    --pro-card: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================
+   MODE SELECTION SCREEN
+   ============================================ */
+
+.mode-select {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f0f1b 0%, #1a1a2e 50%, #2d1f3d 100%);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.mode-select.active {
+    display: flex;
+}
+
+.mode-container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+.mode-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    color: #00ff88;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+    margin-bottom: 0.5rem;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+    to { text-shadow: 0 0 30px rgba(0, 255, 136, 0.8), 0 0 40px rgba(0, 255, 136, 0.4); }
+}
+
+.mode-subtitle {
+    font-family: 'Inter', sans-serif;
+    color: #94a3b8;
+    font-size: 1rem;
+    margin-bottom: 3rem;
+    font-weight: 400;
+}
+
+.mode-options {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.mode-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    width: 220px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mode-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #00ff88;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 255, 136, 0.2);
+}
+
+.mode-btn.game-btn:hover {
+    border-color: #ff6b9d;
+    box-shadow: 0 10px 40px rgba(255, 107, 157, 0.2);
+}
+
+.mode-icon {
+    font-size: 3rem;
+}
+
+.mode-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.mode-desc {
+    font-size: 0.8rem;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.mode-hint {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.6rem;
+    color: #64748b;
+    animation: blink 1.5s step-end infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ============================================
+   ACADEMIC PORTFOLIO (Simple & Clean)
+   ============================================ */
+
+.professional-site {
+    background: #fff;
+    min-height: 100vh;
+    font-family: 'Times New Roman', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.academic-container {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Header */
+.academic-header {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.academic-header h1 {
+    font-size: 2rem;
+    font-weight: normal;
+    margin-bottom: 0.25rem;
+    color: #000;
+}
+
+.academic-subtitle {
+    font-size: 1.1rem;
+    color: #444;
+    margin-bottom: 0.1rem;
+}
+
+.academic-affiliation {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.academic-nav {
+    margin-top: 1rem;
+}
+
+.academic-nav a {
+    color: #0066cc;
+    text-decoration: none;
+    margin-right: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.academic-nav a:hover {
+    text-decoration: underline;
+}
+
+.academic-nav .game-link {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Main Content */
+.academic-main section {
+    margin-bottom: 2.5rem;
+}
+
+.academic-main h2 {
+    font-size: 1.4rem;
+    font-weight: normal;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 0.3rem;
+    margin-bottom: 1rem;
+    color: #000;
+}
+
+.academic-main h3 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.academic-main p {
+    margin-bottom: 0.8rem;
+}
+
+.academic-main ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.academic-main li {
+    margin-bottom: 0.4rem;
+}
+
+.academic-main a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.academic-main a:hover {
+    text-decoration: underline;
+}
+
+/* Inline list for research interests */
+.inline-list {
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.inline-list li {
+    display: inline;
+}
+
+.inline-list li:not(:last-child)::after {
+    content: " · ";
+    color: #999;
+}
+
+/* Publication entries */
+.pub-entry {
+    margin-bottom: 1.5rem;
+    padding-left: 0;
+}
+
+.pub-title {
+    font-weight: bold;
+    margin-bottom: 0.1rem;
+}
+
+.pub-venue {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+}
+
+.pub-desc {
+    font-size: 0.95rem;
+    color: #444;
+}
+
+/* Experience entries */
+.exp-entry {
+    margin-bottom: 1.5rem;
+}
+
+.exp-entry > p:first-child {
+    margin-bottom: 0.3rem;
+}
+
+.exp-entry .date {
+    color: #666;
+    font-weight: normal;
+}
+
+.exp-entry ul {
+    margin-top: 0.3rem;
+}
+
+/* Project entries */
+.project-entry {
+    margin-bottom: 1.2rem;
+}
+
+.project-entry > p:first-child {
+    margin-bottom: 0.2rem;
+}
+
+/* Footer */
+.academic-footer {
+    border-top: 1px solid #ccc;
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.academic-footer a {
+    color: #666;
+    text-decoration: none;
+}
+
+.academic-footer a:hover {
+    color: #0066cc;
+    text-decoration: underline;
+}
+
+/* ============================================
+   GAME MODE STYLES
+   ============================================ */
+
+#game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(180deg, #0a0a12 0%, #1a1a2e 100%);
+    overflow: hidden;
+}
+
+/* Scanlines Effect */
+#scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1000;
+}
+
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Game UI */
+#game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+#game-ui > * {
+    pointer-events: auto;
+}
+
+#location-bar {
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid var(--primary);
+    padding: 0.75rem 1.5rem;
+    color: var(--primary);
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(0.5rem, 1.5vw, 0.75rem);
+    text-shadow: 0 0 10px var(--primary);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+#mini-map {
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid var(--secondary);
+    padding: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 4px;
+    box-shadow: 0 0 10px rgba(255, 107, 157, 0.3);
+}
+
+.map-room {
+    width: 20px;
+    height: 20px;
+    background: var(--bg-medium);
+    border: 2px solid var(--text-dim);
+    transition: all 0.3s ease;
+}
+
+.map-room.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+}
+
+.map-room.visited {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+#map-home { grid-area: 1 / 2; }
+#map-skills { grid-area: 1 / 1; }
+#map-projects { grid-area: 1 / 3; }
+#map-research { grid-area: 2 / 1; }
+#map-contact { grid-area: 2 / 3; }
+
+#inventory {
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    color: var(--accent);
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(0.4rem, 1.2vw, 0.6rem);
+    box-shadow: 0 0 10px rgba(255, 217, 61, 0.3);
+}
+
+.inv-label {
+    color: var(--text-dim);
+}
+
+.game-exit-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.game-exit-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--primary);
+}
+
+/* Dialog Box */
+#dialog-box {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    background: rgba(0, 0, 0, 0.95);
+    border: 4px solid var(--primary);
+    padding: 1.5rem;
+    z-index: 200;
+    display: flex;
+    gap: 1rem;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+    font-family: 'Press Start 2P', cursive;
+}
+
+#dialog-portrait {
+    width: 80px;
+    height: 80px;
+    background: var(--bg-medium);
+    border: 3px solid var(--secondary);
+    flex-shrink: 0;
+}
+
+#dialog-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#dialog-text {
+    color: var(--text);
+    font-size: clamp(0.5rem, 1.5vw, 0.75rem);
+    line-height: 1.8;
+    min-height: 60px;
+}
+
+.dialog-continue {
+    font-size: 0.5rem;
+    color: var(--accent);
+    text-align: right;
+}
+
+/* Info Panel */
+#info-panel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    background: rgba(10, 10, 18, 0.98);
+    border: 4px solid var(--accent);
+    z-index: 300;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 30px rgba(255, 217, 61, 0.4);
+    font-family: 'Press Start 2P', cursive;
+}
+
+.panel-header {
+    background: var(--accent);
+    color: var(--bg-dark);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header h2 {
+    font-size: clamp(0.6rem, 2vw, 1rem);
+}
+
+#panel-close {
+    background: none;
+    border: none;
+    color: var(--bg-dark);
+    font-size: 1.5rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.2s;
+}
+
+#panel-close:hover {
+    transform: scale(1.2);
+}
+
+#panel-content {
+    padding: 1.5rem;
+    overflow-y: auto;
+    color: var(--text);
+    font-size: clamp(0.5rem, 1.2vw, 0.7rem);
+    line-height: 2;
+}
+
+#panel-content h3 {
+    color: var(--primary);
+    margin: 1rem 0 0.5rem 0;
+    font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+}
+
+#panel-content p {
+    margin-bottom: 1rem;
+}
+
+#panel-content ul {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+#panel-content li {
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+#panel-content li::before {
+    content: '>';
+    position: absolute;
+    left: -1rem;
+    color: var(--secondary);
+}
+
+#panel-content a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+#panel-content a:hover {
+    color: var(--primary);
+}
+
+.tech-tag {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--bg-dark);
+    padding: 0.25rem 0.5rem;
+    margin: 0.25rem;
+    font-size: 0.5rem;
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--text-dim);
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.project-card h4 {
+    color: var(--secondary);
+    margin-bottom: 0.5rem;
+}
+
+/* Achievement Popup */
+#achievement {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, var(--accent) 0%, #ff9500 100%);
+    color: var(--bg-dark);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 400;
+    opacity: 0;
+    transition: all 0.5s ease;
+    font-family: 'Press Start 2P', cursive;
+}
+
+#achievement.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    animation: bounce 0.5s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.achievement-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.achievement-label {
+    font-size: 0.5rem;
+    opacity: 0.8;
+}
+
+#achievement-name {
+    font-size: 0.7rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .academic-container {
+        padding: 1rem;
+    }
+
+    .academic-nav a {
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    #game-ui {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    #dialog-box {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #dialog-portrait {
+        width: 60px;
+        height: 60px;
+    }
+
+    .mode-options {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .mode-btn {
+        width: 100%;
+        max-width: 280px;
+    }
+}
