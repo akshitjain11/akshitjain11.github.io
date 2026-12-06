@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { education, site } from "@/lib/config";
 import { experience } from "@/lib/data/experience";
 import { featuredProjects, projects } from "@/lib/data/projects";
-import { research } from "@/lib/data/research";
 
 export default function Home() {
   const hasMoreProjects = projects.length > featuredProjects.length;
@@ -55,19 +54,6 @@ export default function Home() {
               <Link href="/projects">[ all projects ]</Link>
             </p>
           )}
-        </Section>
-
-        <Section title="Manuscripts" id="research">
-          <RowList>
-            {research.map((item) => (
-              <Entry
-                key={item.title}
-                title={item.title}
-                trailing={item.year}
-                subtitle={item.authors}
-              />
-            ))}
-          </RowList>
         </Section>
 
         <Section title="Education" id="education">

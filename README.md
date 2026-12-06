@@ -42,7 +42,6 @@ files, and that is where every edit should go:
 | `lib/config.ts`          | Name, bio, role, links, résumé path, interests, education, toolkit, `lastUpdated` |
 | `lib/data/experience.ts` | Roles, titles, dates, one-line impact, full résumé bullets                        |
 | `lib/data/projects.ts`   | Projects, summaries, links, and full project-page content                         |
-| `lib/data/research.ts`   | Manuscript titles, years and author lists                                         |
 
 A few things worth knowing:
 
@@ -65,9 +64,9 @@ built so that **an unverified fact is an absent field, not a plausible guess**:
   sections renumber themselves.
 - `contributions` is deliberately absent on multi-author work where the
   individual split is not documented (ScanStudio, Hindsight).
-- Research rows show **title, authors and year only**. No venue, no status, no
-  "accepted" or "under review", and no manuscript PDFs are served. Unpublished
-  drafts are not exposed. Do not add any of this without explicit approval.
+- Unpublished work is not exposed. The site asserts no venue, no status such as
+  "accepted" or "under review", and serves no manuscript PDFs. Do not add any of
+  this without explicit approval.
 - Outbound links are only ones supplied directly, never inferred.
 
 If you add a project, a missing `detail` block means no detail page is generated
@@ -93,7 +92,7 @@ A period academic homepage, done deliberately rather than as pastiche:
   blue/purple distinction so a visited link still reads as visited.
 - **Layout**: a fixed 920px measure, sidebar and content. The sidebar carries
   identity, a bordered contact box, the toolkit and research interests; the main
-  column carries About, Experience, Projects, Manuscripts and Education.
+  column carries About, Experience, Projects and Education.
 - **Rules**: maroon section headings over a gold-then-grey rule; entries
   separated by dotted hairlines.
 
@@ -125,7 +124,7 @@ This is the only client component on the site; everything else is static.
 
 | Route                         | Notes                                                                      |
 | ----------------------------- | -------------------------------------------------------------------------- |
-| `/`                           | About, toolkit, experience, four featured projects, manuscripts, education |
+| `/`                           | About, toolkit, experience, four featured projects, education              |
 | `/projects`                   | All projects                                                               |
 | `/projects/[slug]`            | Prerendered for each project with a `detail` block                         |
 | `/sitemap.xml`, `/robots.txt` | Generated from `lib/config.ts` and the project list                        |

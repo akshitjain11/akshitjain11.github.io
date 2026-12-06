@@ -24,9 +24,9 @@ export const site = {
    */
   photo: "",
   /**
-   * First person, plainly stated. Every claim traces to the resume, to the lab
-   * names Akshit supplied, or to the manuscripts in `lib/data/research.ts`,
-   * and no venue or publication status is asserted anywhere in it.
+   * First person, plainly stated. Every claim traces to the resume or to the
+   * lab names Akshit supplied, and no venue or publication status is asserted
+   * anywhere in it.
    */
   bio: [
     "I'm a Computer Science M.S. student at Arizona State University, graduating in December 2026. I work on software engineering, applied AI and research, mostly where the three overlap.",
