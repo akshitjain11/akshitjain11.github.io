@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+ * Early-2000s academic homepage: white page, black Times, classic blue
+ * hyperlinks with a real visited state, horizontal rules between sections.
+ *
+ * Accents are ASU maroon and gold. No shadows, no rounded corners, no
+ * gradients, no transitions. The period had none of them, and the restraint
+ * is the point.
+ */
+@theme {
+  --color-page: #ffffff;
+  --color-ink: #000000;
+  --color-muted: #2b2b2b;
+  --color-faint: #565656;
+  /* Secondary body prose that is still meant to be read properly, distinct
+     from `faint`, which is for years, the email and the footer. */
+  --color-note: #41413f;
+  --color-rule: #b8b8b8;
+  --color-band: #f0f0f0;
+
+  --color-link: #0000cc;
+  --color-visited: #551a8b;
+
+  --color-maroon: #8c1d40;
+  --color-gold: #ffc627;
+
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+/*
+ * Dark theme.
+ *
+ * The same palette turned down: warm near-black page, warm off-white ink, and
+ * both accents lightened enough to carry on a dark ground (ASU maroon at its
+ * real value is about 2:1 against black). Links keep the classic blue/purple
+ * distinction so a visited link still reads as visited.
+ *
+ * Declared twice on purpose. The media query covers visitors with no
+ * JavaScript and no stored choice; the attribute rule lets the toggle win in
+ * both directions. `:not([data-theme="light"])` stops a visitor who has
+ * explicitly chosen light from being overridden by their OS.
+ */
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-page: #131210;
+    --color-ink: #e9e5dd;
+    --color-muted: #bfb9ad;
+    --color-faint: #a39b8d;
+    --color-note: #cfc8bb;
+    --color-rule: #3a352d;
+    --color-band: #201e1a;
+
+    --color-link: #7fb0ff;
+    --color-visited: #c4a2e8;
+
+    --color-maroon: #d9657f;
+    --color-gold: #ffc627;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-page: #131210;
+  --color-ink: #e9e5dd;
+  --color-muted: #bfb9ad;
+  --color-faint: #a39b8d;
+  --color-note: #cfc8bb;
+  --color-rule: #3a352d;
+  --color-band: #201e1a;
+
+  --color-link: #7fb0ff;
+  --color-visited: #c4a2e8;
+
+  --color-maroon: #d9657f;
+  --color-gold: #ffc627;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+/* Classic hyperlink behaviour, visited state and all. */
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: var(--color-visited);
+}
+
+a:hover {
+  color: var(--color-maroon);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-maroon);
+  outline-offset: 1px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+/* The highlight is gold in both themes, so the text on it is always dark. */
+::selection {
+  background-color: var(--color-gold);
+  color: #131210;
+}
