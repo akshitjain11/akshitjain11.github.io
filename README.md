@@ -1,10 +1,12 @@
 # Akshit Jain's personal site
 
 An early-2000s academic homepage, built on Next.js (App Router), TypeScript and
-Tailwind CSS v4, deployed on Vercel.
+Tailwind CSS v4. Deployed to GitHub Pages at
+**https://akshitjain11.github.io**.
 
 Every route is prerendered at build time. There is no database, no API, and no
-client-side data fetching.
+client-side data fetching, so the whole site builds to a static `out/`
+directory that any file server can host.
 
 ---
 
@@ -141,17 +143,45 @@ One variable, documented in `.env.example`:
 
 ---
 
-## Deploying to Vercel
+## Deploying
 
-1. Push the repository to GitHub.
-2. Import it in Vercel. The Next.js preset needs no changes: no build command
-   or output directory overrides.
-3. Under **Project Settings → Environment Variables**, set
-   `NEXT_PUBLIC_SITE_URL` to the production origin (e.g.
-   `https://your-domain.com`) for Production and Preview.
-4. Deploy. Add a custom domain under **Settings → Domains**, then confirm
-   `NEXT_PUBLIC_SITE_URL` matches it, since the sitemap and canonical tags are
-   generated from it at build time.
+Pushing to `main` deploys. `.github/workflows/deploy.yml` runs lint, typecheck
+and build, then publishes `out/` to GitHub Pages. Nothing to run by hand.
+
+The workflow sets `NEXT_PUBLIC_SITE_URL=https://akshitjain11.github.io` at
+build time, which is what makes canonical URLs, Open Graph tags, `sitemap.xml`
+and `robots.txt` absolute.
+
+### One-time repository setup
+
+**Settings → Pages → Build and deployment → Source: GitHub Actions.** Without
+this, the workflow runs green but nothing is published.
+
+### Building the export locally
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://akshitjain11.github.io npm run build
+cd out && python3 -m http.server 4500
+```
+
+Open http://localhost:4500. Serving `out/` with a plain file server is the
+closest local equivalent to Pages, and will catch anything that depends on a
+Node runtime.
+
+### Moving to a custom domain
+
+1. Add the domain under **Settings → Pages → Custom domain**, and point the DNS
+   records at GitHub.
+2. Change `NEXT_PUBLIC_SITE_URL` in `.github/workflows/deploy.yml` to match.
+   The sitemap and canonical tags are generated from it at build time, so a
+   stale value silently points search engines at the old host.
+
+### Why not Vercel
+
+Vercel would also work and gives per-branch preview deploys. Pages was chosen
+because the site needs no server at all, so the free static host is sufficient
+and there is one less account in the loop. Switching later means removing
+`output: "export"` from `next.config.ts` and importing the repo in Vercel.
 
 ---
 
@@ -164,3 +194,7 @@ One variable, documented in `.env.example`:
   forbids `dynamicParams = false`.
 - `turbopack.root` is pinned to the project directory so the build does not walk
   up and pick up an unrelated lockfile from the home directory.
+- `app/sitemap.ts` and `app/robots.ts` carry `export const dynamic =
+"force-static"`. They read `site.url` from the environment, which makes Next
+  treat them as possibly dynamic; under `output: "export"` that is a build
+  error rather than a warning.
